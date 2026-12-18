@@ -13,11 +13,11 @@
         {"heading": "航班與岡山停留", "schedule": [
           {"time": "11:10", "materialIds": ["flight-out"], "note": "桃園起飛，IT 214。"},
           {"time": "14:35", "materialIds": ["flight-out"], "note": "抵達岡山機場。"},
-          {"time": "下午", "materialIds": ["kibidango", "little-okayama"], "note": "岡山車站買吉備團子、找咖啡。"},
-          {"time": "之後", "materialIds": ["kyoto-transfer"], "note": "搭車前往京都；列車班次尚未排定。"}
+          {"time": "15:30", "materialIds": ["kibidango", "little-okayama"], "note": "岡山車站買吉備團子、找咖啡。"},
+          {"time": "17:00", "materialIds": ["kyoto-transfer"], "note": "搭車前往京都；列車班次尚未排定。"}
         ]},
         {"heading": "京都夜間", "schedule": [
-          {"time": "入住", "materialIds": ["stay-kyoto"], "note": "京都車站堀川通 APA 酒店。"},
+          {"time": "19:30", "materialIds": ["stay-kyoto"], "note": "京都車站堀川通 APA 酒店。"},
           {"time": "20:00 後", "materialIds": ["supermarket-dinner", "kyoto-station-night"], "note": "超市折扣熟食晚餐，京都車站周邊散步拍夜景。"}
         ]}
       ],
@@ -34,16 +34,16 @@
       "alt": "京都町屋街景",
       "sections": [
         {"heading": "上午", "schedule": [
-          {"time": "早上", "materialIds": ["kibune"], "note": "前往貴船神社。冬季積雪與點燈依天候及官方公告，不保證遇到。"},
-          {"time": "接續", "materialIds": ["imamiya"], "note": "大眾運輸前往今宮神社。"}
+          {"time": "08:00", "materialIds": ["kibune"], "note": "前往貴船神社。冬季積雪與點燈依天候及官方公告，不保證遇到。"},
+          {"time": "11:30", "materialIds": ["imamiya"], "note": "大眾運輸前往今宮神社。"}
         ]},
         {"heading": "下午市區逛街", "schedule": [
-          {"time": "下午", "materialIds": ["kyoto-shopping", "yamada", "shoyeido", "lelabo", "apfr", "byredo", "k-works", "knife-shop", "ajarimochi", "aoyama-flower"], "note": "逛街集中在烏丸御池、二條、四條；香水、線香、抹茶與收藏店家依營業狀況取捨。"},
-          {"time": "傍晚（彈性）", "materialIds": ["kamogawa"], "note": "若逛街時間允許，沿鴨川散步拍照。"}
+          {"time": "13:30", "materialIds": ["kyoto-shopping", "yamada", "shoyeido", "lelabo", "apfr", "byredo", "k-works", "knife-shop", "ajarimochi", "aoyama-flower"], "note": "逛街集中在烏丸御池、二條、四條；香水、線香、抹茶與收藏店家依營業狀況取捨。"},
+          {"time": "17:30（彈性）", "materialIds": ["kamogawa"], "note": "若逛街時間允許，沿鴨川散步拍照。"}
         ]},
         {"heading": "晚間移動", "schedule": [
-          {"time": "晚上", "materialIds": ["umeyu"], "note": "梅湯泡澡，之後前往大阪。入浴時段與末班交通行前確認。"},
-          {"time": "之後", "materialIds": ["stay-osaka"], "note": "入住天王寺住宿。"}
+          {"time": "19:00", "materialIds": ["umeyu"], "note": "梅湯泡澡，之後前往大阪。入浴時段與末班交通行前確認。"},
+          {"time": "21:30", "materialIds": ["stay-osaka"], "note": "入住天王寺住宿。"}
         ]}
       ],
       "notes": ["店家多，實際逛店可按時間、營業日與興趣刪減。"]
@@ -59,12 +59,12 @@
       "alt": "港灣城市景色",
       "sections": [
         {"heading": "上午保留彈性", "schedule": [
-          {"time": "上午", "materialIds": ["kobe-university"], "note": "想去神戶大學看高處景色；交通與校園可進入區域需確認。也可留在大阪慢逛或休息。"}
+          {"time": "09:00", "materialIds": ["kobe-university"], "note": "想去神戶大學看高處景色；交通與校園可進入區域需確認。也可留在大阪慢逛或休息。"}
         ]},
         {"heading": "舞子與港區", "schedule": [
-          {"time": "下午", "materialIds": ["maiko-promenade", "akashi-bridge"], "note": "舞子海上步道，在岸邊看明石海峽大橋夕照。"},
-          {"time": "傍晚／晚上", "materialIds": ["atoa", "kobe-harbor"], "note": "可安排 átoa 水族館，最後回神戶港看夜景。"},
-          {"time": "返程", "materialIds": ["stay-osaka"], "note": "返回天王寺住宿。"}
+          {"time": "14:00", "materialIds": ["maiko-promenade", "akashi-bridge"], "note": "舞子海上步道，在岸邊看明石海峽大橋夕照。"},
+          {"time": "17:00", "materialIds": ["atoa", "kobe-harbor"], "note": "可安排 átoa 水族館，最後回神戶港看夜景。"},
+          {"time": "21:00", "materialIds": ["stay-osaka"], "note": "返回天王寺住宿。"}
         ]}
       ],
       "notes": ["神戶日與大阪日依天氣對調。", "夕照、海上步道開放、átoa 入場時段與回程班次行前確認。"]
@@ -80,12 +80,12 @@
       "alt": "大阪城市街景",
       "sections": [
         {"heading": "中之島", "schedule": [
-          {"time": "上午", "materialIds": ["book-forest", "nakanoshima-museum"], "note": "大阪中之島兒童圖書森林（安藤忠雄設計）與大阪中之島美術館。預約與開館資訊需確認。"}
+          {"time": "09:30", "materialIds": ["book-forest", "nakanoshima-museum"], "note": "大阪中之島兒童圖書森林（安藤忠雄設計）與大阪中之島美術館。預約與開館資訊需確認。"}
         ]},
         {"heading": "午後至晚上", "schedule": [
-          {"time": "午後", "materialIds": ["umeda-shopping", "umeda-view"], "note": "梅田購物、登高看城市景色。"},
-          {"time": "晚上", "materialIds": ["namba-shopping", "fukutaro", "abeton"], "note": "難波逛街、吃大阪燒；福太郎本店候位過久則改天王寺「あべとん」。"},
-          {"time": "彈性", "materialIds": ["tennoji-shopping", "stay-osaka"], "note": "依體力安排天王寺購物，回住宿休息。"}
+          {"time": "14:00", "materialIds": ["umeda-shopping", "umeda-view"], "note": "梅田購物、登高看城市景色。"},
+          {"time": "18:00", "materialIds": ["namba-shopping", "fukutaro", "abeton"], "note": "難波逛街、吃大阪燒；福太郎本店候位過久則改天王寺「あべとん」。"},
+          {"time": "20:30（彈性）", "materialIds": ["tennoji-shopping", "stay-osaka"], "note": "依體力安排天王寺購物，回住宿休息。"}
         ]}
       ],
       "notes": ["大阪中之島美術館與兒童圖書森林是不同景點。", "大阪日與神戶日依天氣對調。"]
@@ -99,7 +99,7 @@
       "summary": "從天王寺前往關西國際機場，搭乘上午航班返回桃園。",
       "sections": [
         {"heading": "回程", "schedule": [
-          {"time": "出發時間待排", "materialIds": ["stay-osaka"], "note": "依報到需求與交通狀況，倒推天王寺出發時間。"},
+          {"time": "07:30（暫定）", "materialIds": ["stay-osaka"], "note": "依報到需求與交通狀況，倒推天王寺出發時間。"},
           {"time": "11:30", "materialIds": ["flight-return"], "note": "KIX 起飛，IT 211。"},
           {"time": "13:50", "materialIds": ["flight-return"], "note": "抵達桃園。"}
         ]}
