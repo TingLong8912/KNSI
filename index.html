@@ -4,6 +4,14 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#ffffff" />
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('knsi-theme');
+      document.documentElement.dataset.theme = savedTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch {
+      document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+  </script>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="近畿五日" />
@@ -23,7 +31,7 @@
   </header>
   <main id="app">
     <section class="home-view" id="home">
-      <div class="site-title"><h1>KNSI</h1><p>近畿地方の旅　／　KYOTO · OSAKA · KOBE　／　2027.01.07 — 01.11</p></div>
+      <div class="site-title"><div class="home-title-row"><h1>KNSI</h1></div><p>近畿地方の旅　／　KYOTO · OSAKA · KOBE　／　2027.01.07 — 01.11</p></div>
       <div class="home-links">
         <a href="#catalog/materials" data-route="catalog/materials">Materials <span>旅程資料</span></a>
         <a href="#catalog/projects" data-route="catalog/projects">Projects <span>每日行程</span></a>
@@ -33,11 +41,21 @@
     </section>
     <section class="detail-view" id="detail" hidden>
       <div class="detail-top"><a class="detail-brand" href="#home" data-home>KNSI</a><a class="back-link" href="#home" data-home>Close</a></div>
-      <div class="detail-heading"><div class="breadcrumbs" id="breadcrumbs"></div><button class="expand-button" type="button" aria-label="展開或收合摘要">+</button></div>
+      <div class="detail-heading"><div class="breadcrumbs" id="breadcrumbs"></div><button class="sidebar-trigger" type="button" aria-label="開啟側邊欄" aria-controls="sidebar" aria-expanded="false">+</button></div>
       <article id="detail-content"></article>
       <div class="detail-bottom"><a id="previous-entry" href="#home">Prev</a><span id="entry-number"></span><a id="next-entry" href="#home">Next</a></div>
     </section>
   </main>
+  <div class="sidebar-backdrop" hidden></div>
+  <aside class="sidebar" id="sidebar" aria-label="網站選單" hidden>
+    <div class="sidebar-top"><span>MENU</span><button class="sidebar-close" type="button" aria-label="關閉側邊欄">×</button></div>
+    <nav class="sidebar-links" aria-label="主要導覽">
+      <a href="#catalog/materials" data-route="catalog/materials">Materials <small>旅程資料</small></a>
+      <a href="#catalog/projects" data-route="catalog/projects">Projects <small>每日行程</small></a>
+      <a href="#catalog/info" data-route="catalog/info">Info <small>城市介紹</small></a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="切換深色模式" aria-pressed="false">Dark mode <span>↗</span></button>
+  </aside>
   <script src="app.js"></script>
 </body>
 </html>

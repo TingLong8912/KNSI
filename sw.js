@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kansi-trip-v4';
+const CACHE_NAME = 'kansi-trip-v11';
 const APP_FILES = [
   './',
   './index.html',

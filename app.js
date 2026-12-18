@@ -1,6 +1,42 @@
 const home = document.querySelector('.home-view');
 const detail = document.querySelector('#detail');
 const content = document.querySelector('#detail-content');
+const themeToggle = document.querySelector('.theme-toggle');
+const sidebar = document.querySelector('.sidebar');
+const sidebarBackdrop = document.querySelector('.sidebar-backdrop');
+const sidebarTriggers = document.querySelectorAll('.sidebar-trigger');
+function setSidebarOpen(open){
+  sidebar.hidden = !open;
+  sidebarBackdrop.hidden = !open;
+  document.body.classList.toggle('sidebar-open', open);
+  sidebarTriggers.forEach(button => {
+    button.setAttribute('aria-expanded', String(open));
+    button.setAttribute('aria-label', open ? '關閉側邊欄' : '開啟側邊欄');
+    button.textContent = open ? '×' : '+';
+  });
+}
+sidebarTriggers.forEach(button => button.addEventListener('click', () => setSidebarOpen(sidebar.hidden)));
+document.querySelector('.sidebar-close').addEventListener('click', () => setSidebarOpen(false));
+sidebarBackdrop.addEventListener('click', () => setSidebarOpen(false));
+document.addEventListener('keydown', event => { if(event.key === 'Escape' && !sidebar.hidden) setSidebarOpen(false); });
+function updateThemeButton(){
+  const dark = document.documentElement.dataset.theme === 'dark';
+  themeToggle.innerHTML = `${dark ? 'Light mode' : 'Dark mode'} <span>↗</span>`;
+  themeToggle.setAttribute('aria-label', dark ? '切換淺色模式' : '切換深色模式');
+  themeToggle.setAttribute('aria-pressed', String(dark));
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#151515' : '#ffffff';
+}
+updateThemeButton();
+themeToggle.addEventListener('click', () => {
+  document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('knsi-theme', document.documentElement.dataset.theme); } catch {}
+  updateThemeButton();
+});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+  try { if (localStorage.getItem('knsi-theme')) return; } catch {}
+  document.documentElement.dataset.theme = event.matches ? 'dark' : 'light';
+  updateThemeButton();
+});
 const placeParents = {};
 let currentRoute = '';
 let materialsData;
@@ -87,6 +123,7 @@ function getSiblingRoutes(route,item){
   return [];
 }
 function render(){
+  setSidebarOpen(false);
   const key=decodeURIComponent(location.hash.slice(1));
   const item=resolve(key);
   if(!item){currentRoute='';home.hidden=false;detail.hidden=true;document.title='KNSI / 2027 — Kansai Field Notes';return;}
@@ -95,7 +132,6 @@ function render(){
   document.querySelector('#entry-number').textContent=item.no;
   content.className='detail-article';
   content.innerHTML=`<p class="detail-kicker">${esc(item.no)}</p><h1>${esc(item.title)}</h1><p class="detail-lead">${esc(item.lead)}</p>${item.image?`<img class="detail-image" src="${esc(item.image)}" alt="${esc(item.alt||'')}">`:''}${item.body||''}`;
-  const expand=document.querySelector('.expand-button');expand.onclick=()=>{const open=content.classList.toggle('expanded');expand.textContent=open?'−':'+';};expand.textContent='+';
   const sequence=getSiblingRoutes(key,item),index=sequence.indexOf(key),previous=index>0?sequence[index-1]:null,next=index>=0&&index<sequence.length-1?sequence[index+1]:null;
   const prevLink=document.querySelector('#previous-entry'),nextLink=document.querySelector('#next-entry');prevLink.hidden=!previous;nextLink.hidden=!next;
   if(previous){prevLink.href=`#${previous}`;prevLink.onclick=e=>{e.preventDefault();location.hash=previous;};}
@@ -104,7 +140,7 @@ function render(){
 }
 document.addEventListener('click',event=>{
   const link=event.target.closest('[data-route]');
-  if(link){event.preventDefault();const next=link.dataset.route;const itemMatch=next.match(/^materials\/item\/([^/]+)$/);if(itemMatch)placeParents[itemMatch[1]]=currentRoute;location.hash=next;}
+  if(link){event.preventDefault();setSidebarOpen(false);const next=link.dataset.route;const itemMatch=next.match(/^materials\/item\/([^/]+)$/);if(itemMatch)placeParents[itemMatch[1]]=currentRoute;location.hash=next;}
   const homeLink=event.target.closest('[data-home]');if(homeLink){event.preventDefault();location.hash='home';}
 });
 window.addEventListener('hashchange',render);
